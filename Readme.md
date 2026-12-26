@@ -4,7 +4,9 @@ End-to-end test automation practice built with **Playwright** and **TypeScript**
 
 ### Development Environment
 
-This project is developed on my current laptop running macOS Monterey 12.7.6. As this is the hardware available to me for learning test automation, I adapted the Playwright configuration to work within its compatibility limitations.
+I am developing this project on my personal laptop running macOS Monterey 12.7.6, which is currently my only available development environment.
+
+While following the Microsoft Learn Playwright course, I encountered browser compatibility limitations. Rather than abandoning the exercises, I adapted the configuration to use my locally installed Google Chrome for desktop and mobile emulation.
 
 The setup uses locally installed Google Chrome for both desktop testing and mobile device emulation, since Playwright 1.66.0 does not support WebKit on macOS 12.
 
