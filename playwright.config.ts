@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import fs from "fs";
+import fs from "node:fs";
 
 const macChromePath =
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
