@@ -18,8 +18,6 @@ The setup uses locally installed Google Chrome for both desktop testing and mobi
 
 ## What's Covered
 
-## What's Covered
-
 - **Playwright Configuration:** Test execution settings, parallelism, retries, workers, HTML reports, and trace debugging.
 - **TypeScript Configuration:** TypeScript setup with Node.js type definitions.
 - **Cross-Device Testing:** Running the same tests in Desktop Chrome and Mobile Chrome using Playwright device emulation.
@@ -48,25 +46,33 @@ npm install
 
 2. Run the tests
 
-````bash
+```bash
 
 npx playwright test
 
 # Run all tests (uses local Chrome on macOS if available, or Playwright Chromium elsewhere)
+```
 
 2.1 Run Desktop Chrome tests
 
+```bash
+
 npx playwright test --project=chromium
+```
 
 2.2 Run Mobile Chrome tests
 
+```bash
+
 npx playwright test --project="Mobile Chrome"
+```
 
 3. View the test report
 
 ```bash
+
 npx playwright show-report
-````
+```
 
 ## Environment Notes
 
