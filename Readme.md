@@ -1,6 +1,6 @@
 # Playwright QA Learning & Automation
 
-End-to-end test automation practice built with **Playwright** and **TypeScript**, following the [Microsoft Learn: Build with Playwright](https://learn.microsoft.com/en-us/training/modules/build-with-playwright/4-understand-test-configuration?source=learn) training module.
+End-to-end test automation practice built with **Playwright** and **TypeScript**, following the [Microsoft Learn: Build with Playwright](https://learn.microsoft.com/en-us/training/modules/build-with-playwright) training module.
 
 ## Tech Stack
 
@@ -18,13 +18,15 @@ End-to-end test automation practice built with **Playwright** and **TypeScript**
 
 ```text
 ├── tests/
-│   └── example.spec.ts       # Playwright end-to-end smoke tests
-├── playwright.config.ts      # Portable test & browser configuration
-├── package.json
+│   └── example.spec.ts       # Playwright smoke tests
+├── playwright.config.ts      # Browser and test configuration
+├── tsconfig.json             # TypeScript configuration
+├── package.json              # Project dependencies
+├── package-lock.json         # Locked dependency versions
 └── README.md
 ```
 
-Getting Started
+## Getting Started
 
 1. Install dependencies
 
@@ -75,6 +77,8 @@ CHROME_PATH=/path/to/chrome npx playwright test --project=chromium
 [x] Device descriptor inspection (devices registry)
 
 [x] Portable local vs. CI browser configuration
+
+[x] TypeScript configuration and Node.js type definitions
 
 [ ] Writing custom tests and locators
 
