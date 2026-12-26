@@ -2,6 +2,12 @@
 
 End-to-end test automation practice built with **Playwright** and **TypeScript**, following the [Microsoft Learn: Build with Playwright](https://learn.microsoft.com/en-us/training/modules/build-with-playwright) training module.
 
+### Development Environment
+
+This project is developed on my current laptop running macOS Monterey 12.7.6. As this is the hardware available to me for learning test automation, I adapted the Playwright configuration to work within its compatibility limitations.
+
+The setup uses locally installed Google Chrome for both desktop testing and mobile device emulation, since Playwright 1.66.0 does not support WebKit on macOS 12.
+
 ## Tech Stack
 
 - [Playwright](https://playwright.dev/) (`@playwright/test`)
@@ -10,9 +16,13 @@ End-to-end test automation practice built with **Playwright** and **TypeScript**
 
 ## What's Covered
 
-- **Test Configuration (`playwright.config.ts`)**: Configuring `testDir`, parallelism, retries, workers, HTML reporting, and trace-on-first-retry debugging.
-- **Portable Browser Resolution**: Uses a custom fallback strategy so the suite runs on an older macOS machine (using local Google Chrome) as well as standard CI/Linux/Windows environments (using Playwright's bundled Chromium).
-- **Smoke Tests (`tests/example.spec.ts`)**: Basic navigation, page title, and link interaction assertions.
+## What's Covered
+
+- **Playwright Configuration:** Test execution settings, parallelism, retries, workers, HTML reports, and trace debugging.
+- **TypeScript Configuration:** TypeScript setup with Node.js type definitions.
+- **Cross-Device Testing:** Running the same tests in Desktop Chrome and Mobile Chrome using Playwright device emulation.
+- **Portable Browser Configuration:** Using locally installed Google Chrome on macOS, with a fallback to Playwright Chromium.
+- **Smoke Testing:** Basic navigation, page title verification, and link interaction.
 
 ## Project Structure
 
@@ -36,22 +46,25 @@ npm install
 
 2. Run the tests
 
-```bash
+````bash
+
+npx playwright test
 
 # Run all tests (uses local Chrome on macOS if available, or Playwright Chromium elsewhere)
 
+2.1 Run Desktop Chrome tests
+
 npx playwright test --project=chromium
 
-# Run in headed mode (watch the browser)
+2.2 Run Mobile Chrome tests
 
-npx playwright test --project=chromium --headed
-```
+npx playwright test --project="Mobile Chrome"
 
 3. View the test report
 
 ```bash
 npx playwright show-report
-```
+````
 
 ## Environment Notes
 
@@ -70,16 +83,29 @@ In CI or on other operating systems, it falls back cleanly to Playwright's bundl
 CHROME_PATH=/path/to/chrome npx playwright test --project=chromium
 ```
 
+### Mobile Browser Testing
+
+The project includes a Mobile Chrome configuration using Playwright's
+iPhone 17 Pro device descriptor.
+
+Because macOS Monterey 12.7.6 does not support WebKit with
+Playwright 1.66.0, the mobile project uses Chromium instead.
+
+The configuration emulates mobile viewport dimensions, touch
+capabilities, and other device characteristics.
+
+Note: Mobile Chrome emulation does not represent real Safari testing
+on a physical iPhone.
+
 ## Learning Progress
 
-[x] Project setup and Playwright configuration
-
-[x] Device descriptor inspection (devices registry)
-
-[x] Portable local vs. CI browser configuration
-
-[x] TypeScript configuration and Node.js type definitions
-
-[ ] Writing custom tests and locators
-
-[ ] GitHub Actions CI workflow
+- [x] Playwright project setup
+- [x] TypeScript configuration
+- [x] Node.js type definitions
+- [x] Playwright test configuration
+- [x] Device descriptors
+- [x] Desktop Chrome testing
+- [x] Mobile Chrome emulation
+- [x] Cross-device test execution
+- [ ] Writing custom tests and locators
+- [ ] GitHub Actions CI workflow

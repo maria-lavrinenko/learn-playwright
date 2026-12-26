@@ -28,5 +28,13 @@ export default defineConfig({
         ...(executablePath ? { launchOptions: { executablePath } } : {}),
       },
     },
+    {
+      name: "Mobile Chrome",
+      use: {
+        ...devices["iPhone 17 Pro"],
+        browserName: "chromium",
+        ...(executablePath ? { launchOptions: { executablePath } } : {}),
+      },
+    },
   ],
 });
